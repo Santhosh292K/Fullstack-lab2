@@ -1,0 +1,76 @@
+/* ── Snapshot capture overlay ── */
+.capture-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    cursor: crosshair;
+    /* Only subtle blur — no colour changes */
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    background: rgba(255, 255, 255, 0.04);
+    user-select: none;
+}
+
+/* Top banner */
+.capture-instructions {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 20px;
+    background: #0A0A0A;
+    color: #FFFFFF;
+    border-radius: 50px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+    z-index: 10001;
+    pointer-events: none;
+    animation: fade-up 0.18s ease;
+}
+
+.capture-esc {
+    opacity: 0.6;
+    margin-left: 6px;
+    font-size: 0.78rem;
+}
+
+.capture-esc kbd {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.78rem;
+    color: #FFFFFF;
+}
+
+/* Live selection rectangle drawn while dragging */
+.selection-rect {
+    position: fixed;
+    border: 2px solid #0A0A0A;
+    background: rgba(10, 10, 10, 0.08);
+    pointer-events: none;
+    z-index: 10002;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+        0 0 0 9999px rgba(10, 10, 10, 0.12);
+}
+
+/* Pixel dimension label inside the selection */
+.selection-size {
+    position: absolute;
+    bottom: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0A0A0A;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-family: ui-monospace, monospace;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+}

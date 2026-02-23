@@ -1,0 +1,23 @@
+.analog-clock-wrap {
+    position: relative;
+    display: inline-block;
+    filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.18));
+    transition: filter 0.25s ease;
+}
+
+.analog-clock-wrap.interactive:hover {
+    filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.28));
+}
+
+.analog-clock-svg {
+    display: block;
+    border-radius: 50%;
+}
+
+.interactive .analog-clock-svg {
+    cursor: crosshair;
+}
+
+.interactive .analog-clock-svg:active {
+    cursor: grabbing;
+}
